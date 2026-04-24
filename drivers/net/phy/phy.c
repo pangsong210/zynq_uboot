@@ -527,6 +527,9 @@ int phy_init(void)
 #ifdef CONFIG_PHY_XILINX_GMII2RGMII
 	phy_xilinx_gmii2rgmii_init();
 #endif
+#ifdef CONFIG_PHY_YT
+	phy_yt_init();
+#endif
 	return 0;
 }
 

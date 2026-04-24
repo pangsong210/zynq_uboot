@@ -163,7 +163,7 @@
 
 /* cc108 requires to be 0xF00000 to have boot.bin with bitstream included */
 # ifndef CONFIG_ENV_OFFSET
-#  define CONFIG_ENV_OFFSET		0xE0000
+#  define CONFIG_ENV_OFFSET		0xE00000
 # endif
 #endif
 
@@ -225,7 +225,9 @@
 	"bitstream_image=system.bit.bin\0"	\
 	"boot_image=BOOT.bin\0"	\
 	"loadbit_addr=0x100000\0"	\
-	"loadbootenv_addr=0x2000000\0" \
+    "ipaddr=192.168.1.111\0"    \
+    "serverip=192.168.1.99\0"    \
+    "loadbootenv_addr=0x2000000\0" \
 	"kernel_size=0x500000\0"	\
 	"devicetree_size=0x20000\0"	\
 	"ramdisk_size=0x5E0000\0"	\
@@ -233,6 +235,7 @@
 	"fdt_high=0x20000000\0"	\
 	"initrd_high=0x20000000\0"	\
 	"bootenv=uEnv.txt\0" \
+    "bootargs=console=ttyPS0,115200 earlyprintk  root=/dev/mmcblk0p2 rootwait rw clk_ignore_unused cma=64M\0" \
 	"loadbootenv=load mmc 0 ${loadbootenv_addr} ${bootenv}\0" \
 	"importbootenv=echo Importing environment from SD ...; " \
 		"env import -t ${loadbootenv_addr} $filesize\0" \
@@ -268,14 +271,8 @@
 			"echo Running uenvcmd ...; " \
 			"run uenvcmd; " \
 		"fi\0" \
-	"sdboot=if mmcinfo; then " \
-			"run uenvboot; " \
-			"echo Copying Linux from SD to RAM... && " \
-			"load mmc 0 ${kernel_load_address} ${kernel_image} && " \
-			"load mmc 0 ${devicetree_load_address} ${devicetree_image} && " \
-			"load mmc 0 ${ramdisk_load_address} ${ramdisk_image} && " \
-			"bootm ${kernel_load_address} ${ramdisk_load_address} ${devicetree_load_address}; " \
-		"fi\0" \
+	"sdboot=load mmc 0 0x3080000 top.bit && fpga loadb 0 0x3080000 0xe00000 && load mmc 0 0x1000000 uImage && load mmc 0 0x2000000 rootfs.cpio.uboot && load mmc 0 0x4000000 devicetree.dtb && bootm 0x1000000 0x2000000 0x4000000\0" \
+    "tftpboot=tftpboot  0x3080000 top.bit && fpga loadb 0 0x3080000 0x900000 && tftpboot  0x1000000 uImage && tftpboot  0x2000000 rootfs.cpio.uboot && tftpboot  0x4000000 devicetree.dtb && bootm 0x1000000 0x2000000 0x4000000\0" \
 	"usbboot=if usb start; then " \
 			"run uenvboot; " \
 			"echo Copying Linux from USB to RAM... && " \

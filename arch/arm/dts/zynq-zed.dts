@@ -12,14 +12,15 @@
 
 	aliases {
 		ethernet0 = &gem0;
-		serial0 = &uart1;
+		ethernet1 = &gem1;
+		serial0 = &uart0;
 		spi0 = &qspi;
-		mmc0 = &sdhci0;
+		mmc0 = &sdhci1;
 	};
 
 	memory@0 {
 		device_type = "memory";
-		reg = <0x0 0x20000000>;
+		reg = <0x0 0x40000000>;
 	};
 
 	chosen {
@@ -27,13 +28,13 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	usb_phy0: phy0@e0002000 {
-		compatible = "ulpi-phy";
-		#phy-cells = <0>;
-		reg = <0xe0002000 0x1000>;
-		view-port = <0x0170>;
-		drv-vbus;
-	};
+	// usb_phy0: phy0@e0002000 {
+	// 	compatible = "ulpi-phy";
+	// 	#phy-cells = <0>;
+	// 	reg = <0xe0002000 0x1000>;
+	// 	view-port = <0x0170>;
+	// 	drv-vbus;
+	// };
 };
 
 &clkc {
@@ -43,13 +44,28 @@
 &gem0 {
 	status = "okay";
 	phy-mode = "rgmii-id";
-	phy-handle = <&ethernet_phy>;
+	phy-handle = <&ethernet_phy_5>;
 
-	ethernet_phy: ethernet-phy@0 {
-		reg = <0>;
-		device_type = "ethernet-phy";
+	ethernet_phy_5: ethernet-phy@5 {
+		reg = <5>;  
+		yt,phy-delay = <0xfc>;
+		phy-connection-type = "rgmii-id";
+	};
+
+	ethernet_phy_7: ethernet-phy@7 {
+		reg = <7>;  
+		yt,phy-delay = <0xfc>;
+		phy-connection-type = "rgmii-id";
 	};
 };
+
+&gem1 {
+	status = "okay";
+	phy-mode = "rgmii-id";
+	phy-handle = <&ethernet_phy_7>;
+
+};
+
 
 &qspi {
 	u-boot,dm-pre-reloc;
@@ -87,7 +103,7 @@
 	};
 };
 
-&sdhci0 {
+&sdhci1 {
 	u-boot,dm-pre-reloc;
 	status = "okay";
 };
@@ -97,8 +113,8 @@
 	status = "okay";
 };
 
-&usb0 {
-	status = "okay";
-	dr_mode = "host";
-	usb-phy = <&usb_phy0>;
-};
+// &usb0 {
+// 	status = "okay";
+// 	dr_mode = "host";
+// 	usb-phy = <&usb_phy0>;
+// };

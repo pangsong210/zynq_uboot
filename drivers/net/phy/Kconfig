@@ -151,6 +151,9 @@ config PHY_VITESSE
 config PHY_XILINX
 	bool "Xilinx Ethernet PHYs support"
 
+config PHY_YT
+	bool "MOTORCOMM YT85XX Ethernet PHYs support"
+
 config PHY_XILINX_GMII2RGMII
 	bool "Xilinx GMII to RGMII Ethernet PHYs support"
 	help
